@@ -1,0 +1,71 @@
+================================================================
+  DESKTOP RADAR TURRET v2.0 (ARDUINO MEGA 2560) — BUILD GUIDE
+================================================================
+
+1. PARTS LIST
+-------------
+- 1x Arduino Mega 2560
+- 2x SG90 Micro Servo Motors (Pan + Tilt)
+- 1x HC-SR04 Ultrasonic Distance Sensor
+- 1x 5V Laser Emitter Module (KY-008 or equivalent)
+- 1x Passive Buzzer (for multi-tone boot & lock-on audio)
+- 1x Sound Sensor Module (with DO + AO pins)
+- 1x Capacitive Touch Sensor (TTP223) or Push Button
+- 4x Common-Cathode RGB LEDs (Base diffuser ring)
+- 2x Dual-Colour LEDs (Barrel accent lights)
+- 3x NPN Transistors (2N2222 / BC547) + 3x 1k Ohm resistors
+  (Recommended to safely drive 4x RGB LEDs in parallel)
+- Current-limiting resistors for LEDs (220 Ohm recommended)
+- External 5V 2A power supply (for servos & LEDs) + jumper wires
+- Chassis: Matte-black cardboard/foam core + frosted plastic diffuser
+
+2. WIRING PIN MAP (ARDUINO MEGA 2560)
+-------------------------------------
+SERVOS (Power VCC from external 5V rail; share GND with Mega):
+  Pan Servo Signal    -> Pin 2 (PWM)
+  Tilt Servo Signal   -> Pin 3 (PWM)
+
+BASE RGB RING (Drive via NPN transistors from 5V rail):
+  RGB Red             -> Pin 4 (PWM)
+  RGB Green           -> Pin 5 (PWM)
+  RGB Blue            -> Pin 6 (PWM)
+  Common Cathodes     -> GND
+
+BARREL DUAL-COLOUR LEDs (with 220 Ohm resistors):
+  Dual LED 1 (Col A)  -> Pin 7
+  Dual LED 1 (Col B)  -> Pin 8
+  Dual LED 2 (Col A)  -> Pin 9
+  Dual LED 2 (Col B)  -> Pin 10
+
+SENSORS & OUTPUTS:
+  Touch Sensor OUT    -> Pin 18 (Hardware Interrupt Pin)
+  HC-SR04 TRIG        -> Pin 22
+  HC-SR04 ECHO        -> Pin 23
+  Laser Module Signal -> Pin 24
+  Passive Buzzer (+)  -> Pin 25
+  Sound Sensor DO     -> Pin 27
+  Sound Sensor AO     -> Pin A0
+
+3. SOFTWARE & UPLOAD STEPS
+--------------------------
+1. Open Arduino IDE and load Desktop_Radar_Turret.ino.
+2. No third-party libraries needed (uses built-in Servo.h).
+3. Go to Tools -> Board -> Arduino Mega or Mega 2560.
+4. Select your COM port under Tools -> Port.
+5. Click Upload.
+6. Open Serial Monitor at 9600 baud to watch live mode switches
+   and locked target angles/distances.
+
+4. CALIBRATION & TROUBLESHOOTING
+--------------------------------
+- Barrel not level? Adjust TILT_CENTRE (default: 82) in code.
+- False sound triggers? Raise SOUND_ANALOG_THRESH (default: 600).
+- Mega resets when servos move? You are drawing too much current
+  from USB; move servo VCC to an external 5V supply with shared GND.
+- Touch sensor not toggling? Verify it is wired to Pin 18 (not 26),
+  and match RISING (TTP223) vs FALLING (push button to GND).
+
+5. LASER SAFETY WARNING
+-----------------------
+Never aim the laser module at eyes, faces, or reflective surfaces.
+Keep the turret aimed below eye level during desk testing.
